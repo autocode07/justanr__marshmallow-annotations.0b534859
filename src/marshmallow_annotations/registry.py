@@ -112,8 +112,6 @@ class DefaultTypeRegistry(TypeRegistry):
 
     def get(self, target: type) -> FieldFactory:
         converter = self._registry.get(target)
-        if converter is None and _is_generic(target):
-            converter = self._registry.get(_get_base(target))
 
         if converter is None:
             raise AnnotationConversionError(f"No field factory found for {target!r}")
