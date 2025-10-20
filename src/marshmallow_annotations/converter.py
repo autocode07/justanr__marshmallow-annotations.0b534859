@@ -124,8 +124,6 @@ class BaseConverter(AbstractConverter):
             return type is now Iterable[Tuple[str, type]]
         """
         hints = {}
-        for parent in item.__mro__[::-1]:
-            hints.update(get_type_hints(parent))
         return [
             (k, v) for (k, v) in hints.items() if k not in ignore and should_include(v)
         ]
