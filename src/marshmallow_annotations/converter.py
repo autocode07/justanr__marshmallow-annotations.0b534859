@@ -130,12 +130,6 @@ class BaseConverter(AbstractConverter):
             (k, v) for (k, v) in hints.items() if k not in ignore and should_include(v)
         ]
 
-    def _get_field_defaults(self, item):
-        """
-        Non-public hookpoint to read default values for all fields from the target
-        """
-        return {}
-
     def _preprocess_typehint(self, typehint, kwargs, field_name, target):
         """
         Non-public hookpoint for any preprocessing of typehint parsing
