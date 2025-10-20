@@ -23,9 +23,9 @@ def field_factory(field: FieldABC) -> FieldFactory:
     Maps a marshmallow field into a field factory
     """
 
-    def _(
-        converter: AbstractConverter, subtypes: Tuple[type], opts: ConfigOptions
-    ) -> FieldABC:
+    def _(converter: AbstractConverter, subtypes: Tuple[type], opts: ConfigOptions
+        ) ->FieldABC:
+        """TODO: Implement this function"""
         return field(**opts)
 
     _.__name__ = f"{field.__name__}FieldFactory"
